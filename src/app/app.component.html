@@ -1,0 +1,54 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+  <h1 class="text-center">Find by Player Name </h1>
+      <div class="form-group">
+        <label for="serchplayer">search player</label>
+        <input type="text" class="form-control" [(ngModel)]="searchvalue">
+      </div>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>sr.no</th>
+            <th>name</th>
+            <th>country</th>
+            <th>role</th>
+            <th>age</th>
+            <th>matchesPlayed</th>
+            <th>totalRuns</th>
+            <th>totalWickets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let player of playerArr|filter:searchvalue;index as i">
+            <td>{{i+1}}</td>
+            <td>{{player.name}}</td>
+            <td>{{player.country}}</td>
+            <td>{{player.role}}</td>
+            <td>{{player.age}}</td>
+            <td>{{player.matchesPlayed}}</td>
+            <td>{{player.totalRuns}}</td>
+            <td>{{player.totalWickets}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="alert alert-info">{{title|uppercase}}</p>
+      <p class="alert alert-info">{{title|lowercase}}</p>
+      <p class="alert alert-info">{{title|titlecase}}</p>
+<h1 class="text-center">Specific value summary pipe</h1>
+      <p class="alert alert-danger">
+        {{title | summary}}
+      </p>
+<h1 class="text-center"> sending specific value with pass of argument some pipe</h1>
+      <p class="alert alert-info">{{title | somep :40000}}</p>
+      <h2 class="text-center">person</h2>
+      <p class="alert alert-info">{{person.pname |uppercase }}</p>
+      <p class="alert alert-info">{{person.rating|number }}</p>
+      <p class="alert alert-info">{{person.date | date}}</p>
+      <p class="alert alert-info">{{person.date | date:'medium'}}</p>
+      <p class="alert alert-info">{{person.price |currency}}</p>
+      <p class="alert alert-info">{{person.price |currency:'INR'}}</p>
+      
+    </div>
+  </div> 
+</div>
